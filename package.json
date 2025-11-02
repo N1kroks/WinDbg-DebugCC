@@ -1,0 +1,37 @@
+{
+  "name": "windbg-ts-template",
+  "version": "1.0.0",
+  "description": "Typescript template for WinDbg extensions",
+  "author": "Joe Desmond",
+  "license": "GPL-3.0-or-later",
+  "repository": "github:Dezzmeister/windbg-ts-template",
+  "main": "src/index.ts",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "npm run compile && npm run bootstrap && node help.js",
+    "dev": "npm-watch build",
+    "compile": "ncc build src/index.ts -o . --target es2023",
+    "bootstrap": "shx cat bootstrap.js index.js > index2.js && shx mv index2.js index.js"
+  },
+  "watch": {
+    "build": {
+      "patterns": [
+        "src"
+      ],
+      "extensions": "ts"
+    }
+  },
+  "keywords": [
+    "windbg",
+    "typescript",
+    "template"
+  ],
+  "devDependencies": {
+    "@vercel/ncc": "0.38.3",
+    "npm-watch": "0.13.0",
+    "shx": "0.4.0",
+    "typescript": "5.8.3"
+  }
+}
