@@ -44,86 +44,85 @@ const gpu_cc: DebugMux = {
     div_val: 2
 }
 
-// TODO: Fix other CC blocks
-// const npu_cc: DebugMux = {
-//     base: 0x9980000,
-//     size: 0x10000,
-//     block_name: "npu",
+const npu_cc: DebugMux = {
+    base: 0x9910000,
+    size: 0x10000,
+    block_name: "npu",
 
-//     measure: measureLeaf,
-//     parent: gcc.mux,
-//     parent_mux_val: 0x16f,
+    measure: measureLeaf,
+    parent: gcc.mux,
+    parent_mux_val: 0x16f,
 
-//     enable_reg: 0x3008,
-//     enable_mask: (1 << 0),
+    enable_reg: 0x3008,
+    enable_mask: (1 << 0),
 
-//     mux_reg: 0x3000,
-//     mux_mask: 0xff,
+    mux_reg: 0x4000,
+    mux_mask: 0xff,
 
-//     div_reg: 0x3004,
-//     div_mask: 0x3,
-//     div_val: 2
-// }
+    div_reg: 0x3004,
+    div_mask: 0x3,
+    div_val: 2
+}
 
-// const video_cc: DebugMux = {
-//     base: 0xab00000,
-//     size: 0x10000,
-//     block_name: "video",
+const video_cc: DebugMux = {
+    base: 0xab00000,
+    size: 0x10000,
+    block_name: "video",
 
-//     measure: measureLeaf,
-//     parent: gcc.mux,
-//     parent_mux_val: 0x48,
+    measure: measureLeaf,
+    parent: gcc.mux,
+    parent_mux_val: 0x48,
 
-//     enable_reg: 0x940,
-//     enable_mask: (1 << 0),
+    enable_reg: 0x940,
+    enable_mask: (1 << 0),
 
-//     mux_reg: 0xacc,
-//     mux_mask: 0x3f,
+    mux_reg: 0xacc,
+    mux_mask: 0x3f,
 
-//     div_reg: 0x938,
-//     div_mask: 0x7,
-//     div_val: 5
-// }
+    div_reg: 0x938,
+    div_mask: 0x7,
+    div_val: 5
+}
 
-// const cam_cc: DebugMux = {
-//     base: 0xad00000,
-//     size: 0x10000,
-//     block_name: "cam",
+const cam_cc: DebugMux = {
+    base: 0xad00000,
+    size: 0x10000,
+    block_name: "cam",
 
-//     measure: measureLeaf,
-//     parent: gcc.mux,
-//     parent_mux_val: 0x46,
+    measure: measureLeaf,
+    parent: gcc.mux,
+    parent_mux_val: 0x46,
 
-//     enable_reg: 0xc008,
-//     enable_mask: (1 << 0),
+    enable_reg: 0xd008,
+    enable_mask: (1 << 0),
 
-//     mux_reg: 0xd000,
-//     mux_mask: 0xff,
+    mux_reg: 0xd000,
+    mux_mask: 0xff,
 
-//     div_reg: 0xc004,
-//     div_mask: 0x3,
-//     div_val: 4
-// }
+    div_reg: 0xd004,
+    div_mask: 0xf,
+    div_val: 4
+}
 
-// const disp_cc: DebugMux = {
-//     base: 0xaf00000,
-//     size: 0x10000,
-//     block_name: "disp",
+const disp_cc: DebugMux = {
+    base: 0xaf00000,
+    size: 0x20000,
+    block_name: "disp",
 
-//     measure: measureLeaf,
-//     parent: gcc.mux,
-//     parent_mux_val: 0x47,
+    measure: measureLeaf,
+    parent: gcc.mux,
+    parent_mux_val: 0x47,
 
-//     enable_reg: 0x500c,
-//     enable_mask: (1 << 0),
+    enable_reg: 0x500c,
+    enable_mask: (1 << 0),
 
-//     mux_reg: 0x7000,
-//     mux_mask: 0xff,
+    mux_reg: 0x7000,
+    mux_mask: 0xff,
 
-//     div_reg: 0x5008,
-//     div_mask: 0x3,
-//     div_val: 4
-// }
+    div_reg: 0x5008,
+    div_mask: 0x3,
+    div_val: 4
+}
 
 export const sm7150_clocks: MeasureClk[] = [
     { name: "gcc_aggre_noc_pcie_tbu_clk", clk_mux: gcc.mux, mux: 0x2d },
@@ -232,26 +231,26 @@ export const sm7150_clocks: MeasureClk[] = [
     { name: "gcc_vs_ctrl_ahb_clk", clk_mux: gcc.mux, mux: 0x110 },
     { name: "gcc_vs_ctrl_clk", clk_mux: gcc.mux, mux: 0x10f },
 
-    { name: "gpu_cc_acd_ahb_clk", clk_mux: gpu_cc, mux: 32 },
-    { name: "gpu_cc_acd_cxo_clk", clk_mux: gpu_cc, mux: 31 },
-    { name: "gpu_cc_ahb_clk", clk_mux: gpu_cc, mux: 16 },
-    { name: "gpu_cc_crc_ahb_clk", clk_mux: gpu_cc, mux: 17 },
-    { name: "gpu_cc_cx_apb_clk", clk_mux: gpu_cc, mux: 20 },
-    { name: "gpu_cc_cx_gfx3d_clk", clk_mux: gpu_cc, mux: 26 },
-    { name: "gpu_cc_cx_gfx3d_slv_clk", clk_mux: gpu_cc, mux: 27 },
-    { name: "gpu_cc_cx_gmu_clk", clk_mux: gpu_cc, mux: 24 },
-    { name: "gpu_cc_cx_qdss_at_clk", clk_mux: gpu_cc, mux: 18 },
-    { name: "gpu_cc_cx_qdss_trig_clk", clk_mux: gpu_cc, mux: 23 },
-    { name: "gpu_cc_cx_qdss_tsctr_clk", clk_mux: gpu_cc, mux: 19 },
-    { name: "gpu_cc_cx_snoc_dvm_clk", clk_mux: gpu_cc, mux: 21 },
-    { name: "gpu_cc_cxo_aon_clk", clk_mux: gpu_cc, mux: 10 },
-    { name: "gpu_cc_cxo_clk", clk_mux: gpu_cc, mux: 25 },
-    { name: "gpu_cc_gx_cxo_clk", clk_mux: gpu_cc, mux: 14 },
-    { name: "gpu_cc_gx_gfx3d_clk", clk_mux: gpu_cc, mux: 11 },
-    { name: "gpu_cc_gx_gmu_clk", clk_mux: gpu_cc, mux: 15 },
-    { name: "gpu_cc_gx_qdss_tsctr_clk", clk_mux: gpu_cc, mux: 13 },
-    { name: "gpu_cc_gx_vsense_clk", clk_mux: gpu_cc, mux: 12 },
-    { name: "gpu_cc_rbcpr_ahb_clk", clk_mux: gpu_cc, mux: 29 },
-    { name: "gpu_cc_rbcpr_clk", clk_mux: gpu_cc, mux: 28 },
-    { name: "gpu_cc_sleep_clk", clk_mux: gpu_cc, mux: 22 },
+    { name: "gpu_cc_acd_ahb_clk", clk_mux: gpu_cc, mux: 0x20 },
+    { name: "gpu_cc_acd_cxo_clk", clk_mux: gpu_cc, mux: 0x1f },
+    { name: "gpu_cc_ahb_clk", clk_mux: gpu_cc, mux: 0x11 },
+    { name: "gpu_cc_crc_ahb_clk", clk_mux: gpu_cc, mux: 0x12 },
+    { name: "gpu_cc_cx_apb_clk", clk_mux: gpu_cc, mux: 0x15 },
+    { name: "gpu_cc_cx_gfx3d_clk", clk_mux: gpu_cc, mux: 0x1a },
+    { name: "gpu_cc_cx_gfx3d_slv_clk", clk_mux: gpu_cc, mux: 0x1b },
+    { name: "gpu_cc_cx_gmu_clk", clk_mux: gpu_cc, mux: 0x19 },
+    { name: "gpu_cc_cx_qdss_at_clk", clk_mux: gpu_cc, mux: 0x13 },
+    { name: "gpu_cc_cx_qdss_trig_clk", clk_mux: gpu_cc, mux: 0x18 },
+    { name: "gpu_cc_cx_qdss_tsctr_clk", clk_mux: gpu_cc, mux: 0x14 },
+    { name: "gpu_cc_cx_snoc_dvm_clk", clk_mux: gpu_cc, mux: 0x16 },
+    { name: "gpu_cc_cxo_aon_clk", clk_mux: gpu_cc, mux: 0xb },
+    { name: "gpu_cc_cxo_clk", clk_mux: gpu_cc, mux: 0xa },
+    { name: "gpu_cc_gx_cxo_clk", clk_mux: gpu_cc, mux: 0xf },
+    { name: "gpu_cc_gx_gfx3d_clk", clk_mux: gpu_cc, mux: 0xc },
+    { name: "gpu_cc_gx_gmu_clk", clk_mux: gpu_cc, mux: 0x10 },
+    { name: "gpu_cc_gx_qdss_tsctr_clk", clk_mux: gpu_cc, mux: 0xe },
+    { name: "gpu_cc_gx_vsense_clk", clk_mux: gpu_cc, mux: 0xd },
+    { name: "gpu_cc_rbcpr_ahb_clk", clk_mux: gpu_cc, mux: 0x1d },
+    { name: "gpu_cc_rbcpr_clk", clk_mux: gpu_cc, mux: 0x1c },
+    { name: "gpu_cc_sleep_clk", clk_mux: gpu_cc, mux: 0x17 },
 ];
