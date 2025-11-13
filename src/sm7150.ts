@@ -124,7 +124,7 @@ const disp_cc: DebugMux = {
     div_val: 4
 }
 
-export const sm7150_clocks: MeasureClk[] = [
+export const sm7150_clocks: MeasureClk[] = [   
     { name: "gcc_aggre_noc_pcie_tbu_clk", clk_mux: gcc.mux, mux: 0x2d },
     { name: "gcc_aggre_ufs_phy_axi_clk", clk_mux: gcc.mux, mux: 0x11d },
     { name: "gcc_aggre_usb3_prim_axi_clk", clk_mux: gcc.mux, mux: 0x11b },
@@ -253,4 +253,19 @@ export const sm7150_clocks: MeasureClk[] = [
     { name: "gpu_cc_rbcpr_ahb_clk", clk_mux: gpu_cc, mux: 0x1d },
     { name: "gpu_cc_rbcpr_clk", clk_mux: gpu_cc, mux: 0x1c },
     { name: "gpu_cc_sleep_clk", clk_mux: gpu_cc, mux: 0x17 },
+
+    { name: "video_cc_apb_clk", clk_mux: video_cc, mux: 0xe },
+    { name: "video_cc_at_clk", clk_mux: video_cc, mux: 0x11 },
+    { name: "video_cc_qdss_trig_clk", clk_mux: video_cc, mux: 0xd },
+    { name: "video_cc_qdss_tsctr_div8_clk", clk_mux: video_cc, mux: 0x10 },
+    { name: "video_cc_sleep_clk", clk_mux: video_cc, mux: 0x9 },
+    { name: "video_cc_iris_ahb_clk", clk_mux: video_cc, mux: 0x7 },
+    { name: "video_cc_mvs0_axi_clk", clk_mux: video_cc, mux: 0xb },
+    { name: "video_cc_mvs0_core_clk", clk_mux: video_cc, mux: 0x3 },
+    { name: "video_cc_mvs1_axi_clk", clk_mux: video_cc, mux: 0xc },
+    { name: "video_cc_mvs1_core_clk", clk_mux: video_cc, mux: 0x5 },
+    { name: "video_cc_mvsc_core_clk", clk_mux: video_cc, mux: 0x1 },
+    { name: "video_cc_mvsc_ctl_axi_clk", clk_mux: video_cc, mux: 0xa },
+    { name: "video_cc_venus_ahb_clk", clk_mux: video_cc, mux: 0xf },
+    { name: "video_cc_xo_clk", clk_mux: video_cc, mux: 0x8 },
 ];
